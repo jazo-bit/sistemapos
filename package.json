@@ -1,1 +1,44 @@
-
+{
+  "name": "sistemapos",
+  "version": "1.0.0",
+  "description": "SistemaPOS – Punto de venta y gestión comercial (Android y Windows, sin internet)",
+  "author": "SistemaPOS",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "test": "node tests/core.test.js",
+    "start": "electron .",
+    "win": "electron-builder --win --x64",
+    "android:add": "cap add android",
+    "android:icons": "capacitor-assets generate --android",
+    "android:sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.0",
+    "@capacitor/core": "^7.4.0",
+    "@capacitor/filesystem": "^7.0.0",
+    "@capacitor/share": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.4.0",
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.sistemapos.app",
+    "productName": "SistemaPOS",
+    "directories": { "output": "dist" },
+    "files": ["electron/**/*", "www/**/*", "package.json"],
+    "win": {
+      "icon": "resources/icon.ico",
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "shortcutName": "SistemaPOS" },
+    "portable": { "artifactName": "SistemaPOS-portable.exe" }
+  }
+}
