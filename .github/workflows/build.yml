@@ -58,3 +58,5 @@ jobs:
           name: SistemaPOS-windows
           path: |
             dist/*.exe
+            - name: Construir Windows
+  run: npx electron-builder --win portable --publish never
