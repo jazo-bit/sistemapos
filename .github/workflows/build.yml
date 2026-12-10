@@ -22,9 +22,11 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Pruebas del núcleo
         run: node tests/core.test.js
+      - name: Generar iconos
+        run: node scripts/make-icons.js
       - name: Crear proyecto Android
         run: npx cap add android
-      - name: Generar iconos de la app
+      - name: Adaptar iconos a Android
         run: npx capacitor-assets generate --android
         continue-on-error: true
       - name: Sincronizar la app web
@@ -49,8 +51,10 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Pruebas del núcleo
         run: node tests/core.test.js
+      - name: Generar iconos
+        run: node scripts/make-icons.js
       - name: Compilar instalador y versión portable
-        run: npx electron-builder --win --x64
+        run: npx electron-builder --win --x64 --publish never
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
       - uses: actions/upload-artifact@v4
