@@ -12,6 +12,7 @@ Hay tres caminos. El **A** no requiere compilar nada.
 
 ### A) Instalarla como app (PWA) — Android y Windows, sin compilar
 
+0. Si descargó el proyecto desde GitHub, ejecute antes `node scripts/make-icons.js` (genera los iconos; requiere Node).
 1. Publique la carpeta `www/` en cualquier hosting estático con **HTTPS** (Netlify Drop, GitHub Pages, Cloudflare Pages… basta arrastrar la carpeta).
 2. **Android:** abra la dirección en Chrome → menú ⋮ → **Instalar aplicación**.
 3. **Windows:** abra la dirección en Edge o Chrome → icono de instalar en la barra de direcciones → **Instalar**.
@@ -27,7 +28,8 @@ Queda con su icono, abre en ventana propia y trabaja sin conexión.
 ```bash
 npm install
 npx cap add android
-npm run android:icons     # iconos (opcional)
+npm run icons             # genera los iconos
+npm run android:icons     # adapta los iconos a Android (opcional)
 npx cap sync android
 cd android && ./gradlew assembleDebug     # en Windows: gradlew.bat assembleDebug
 # APK: android/app/build/outputs/apk/debug/app-debug.apk
