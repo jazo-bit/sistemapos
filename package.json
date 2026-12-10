@@ -41,7 +41,4 @@
     "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "shortcutName": "SistemaPOS" },
     "portable": { "artifactName": "SistemaPOS-portable.exe" }
   }
-  "build": {
-  "publish": null
-}
 }
